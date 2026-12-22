@@ -4,188 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тест емоційного стану</title>
-<meta name="claude:search" content="Онлайн-опитувальник з 54 запитань із чотирма варіантами відповіді: потрібно обрати твердження, найближче до вашого стану. На початку питає про стать, текст підлаштовується. Наприкінці показує підсумок і текст відповідей, який можна скопіювати. Спокійний світлий дизайн, зручний на телефоні. Схожий на психологічний тест-анкету.">
+<meta name="claude:search" content="Онлайн-опитувальник, у якому запитання показуються по одному, великим шрифтом. Можна зробити паузу й продовжити пізніше, відповіді зберігаються на пристрої. Наприкінці просить номер телефону, показує результат і рекомендацію звернутися до спеціаліста. Спокійний світлий дизайн для телефона. Схожий на психологічний тест-анкету.">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#23262b;--mute:#6a707a;--line:#dcdad4;--acc:#3b6e8f;--accbg:#e6eff5;--warn:#b4472f;--warnbg:#fbece8}
-@media(prefers-color-scheme:dark){:root{--bg:#171a1d;--card:#202428;--ink:#e8e9ea;--mute:#9aa1aa;--line:#363b41;--acc:#7fb0d0;--accbg:#22333f;--warn:#e58b74;--warnbg:#3a2621}}
+:root{--bg:#f6f5f2;--card:#fff;--ink:#23262b;--mute:#5d646d;--line:#d6d3cb;--acc:#2f6485;--accbg:#e3eef5;--warn:#a63d27;--warnbg:#fbece8}
+@media(prefers-color-scheme:dark){:root{--bg:#171a1d;--card:#202428;--ink:#eceded;--mute:#a1a8b0;--line:#3a4046;--acc:#86b7d6;--accbg:#22333f;--warn:#e58b74;--warnbg:#3a2621}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding:10px 0}
-.top b{font-size:15px;white-space:nowrap}
-.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+header.on{display:block}
+.top{display:flex;align-items:center;gap:14px;padding:12px 0}
+.bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
-#cnt{font-size:14px;color:var(--mute);white-space:nowrap}
-h1{font-size:26px;margin:28px 0 8px}
-.lead{color:var(--mute);margin:0 0 20px}
-</style>
-<header><div class="wrap top"><b>Тест</b><div class="bar"><i id="fill"></i></div><span id="cnt">0 / 55</span></div></header>
-<main class="wrap">
-<h1>Відзначте близьке вам твердження</h1>
-<p class="lead">У кожному запитанні оберіть один варіант, який найкраще описує ваш стан останнім часом. Правильних чи неправильних відповідей немає. Результати суворо конфіденційні: відповіді залишаються лише на цій сторінці й нікуди не надсилаються.</p>
-<style>
-.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px}
-fieldset{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 14px;padding:14px 16px 8px}
-fieldset.miss{border-color:var(--warn);background:var(--warnbg)}
-legend{font-size:14px;color:var(--mute);padding:0 6px}
-label{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;margin:0 -6px 4px;border-radius:9px;cursor:pointer}
-label:hover{background:var(--accbg)}
-label:has(input:checked){background:var(--accbg);outline:2px solid var(--acc)}
-input[type=radio]{margin-top:5px;width:18px;height:18px;accent-color:var(--acc);flex:none}
-</style>
-<div id="form"></div>
-<style>
-.who{display:grid;gap:10px;margin:28px 0 16px}
-.who input{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);width:100%}
-.btn{font:inherit;font-weight:600;padding:13px 22px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+#cnt{font-size:17px;color:var(--mute);white-space:nowrap}
+h1{font-size:32px;line-height:1.25;margin:30px 0 12px}
+h2{font-size:28px;margin:0 0 10px}
+p{margin:0 0 16px}
+.lead{color:var(--mute)}
+.q{font-size:28px;line-height:1.35;font-weight:600;margin:26px 0 8px}
+.tag{display:inline-block;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:var(--accbg);padding:3px 10px;border-radius:7px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:23px;line-height:1.4;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.btn{font:inherit;font-size:22px;font-weight:600;padding:16px 26px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer;margin:0 10px 12px 0}
 @media(prefers-color-scheme:dark){.btn{color:#101418}}
-.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-#msg{color:var(--warn);margin:10px 0;min-height:1.4em}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn.quiet{background:transparent;color:var(--mute);border:0;padding:12px 4px;font-weight:500;font-size:19px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 40px}
+.pause{font:inherit;font-size:17px;color:var(--acc);background:transparent;border:2px solid var(--acc);border-radius:10px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:26px 0}
+.safe{background:var(--warnbg);border:2px solid var(--warn);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:20px}
+.field{display:block;width:100%;font:inherit;font-size:24px;padding:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:0 0 6px}
+label.l{display:block;font-size:19px;color:var(--mute);margin:16px 0 6px}
+.big{font-size:52px;font-weight:700;color:var(--acc);line-height:1.1}
+.lvl{font-size:26px;font-weight:600;margin:10px 0}
+.note{color:var(--mute);font-size:18px}
+.rec{background:var(--accbg);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:23px}
+.rec.hi{background:var(--warnbg);border:2px solid var(--warn)}
+details{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}
+details p,details li{font-size:19px;color:var(--mute)}
+textarea{width:100%;height:260px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
 </style>
-<div class="who">
-<div class="sec" style="margin:0">Якщо хочете отримати результати</div>
-<input id="ini" type="text" placeholder="Ваші ініціали" autocomplete="off">
-<input id="mail" type="text" inputmode="email" placeholder="Email (для зворотного зв'язку зі спеціалістом)" autocomplete="off">
-</div>
-<button class="btn" id="go" type="button">Показати результат</button>
-<div id="msg" role="alert"></div>
-<style>
-#res{display:none;margin:26px 0 60px;padding:20px;border:1px solid var(--line);background:var(--card);border-radius:14px}
-#res h2{margin:0 0 8px;font-size:22px}
-.big{font-size:40px;font-weight:700;color:var(--acc);line-height:1.1}
-.note{color:var(--mute);font-size:15px}
-.safe{background:var(--warnbg);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;margin:14px 0}
-textarea{width:100%;height:240px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.spec-only{display:none}body.spec .spec-only{display:block}body.spec .client-only{display:none}
-.lvl{font-size:20px;font-weight:600;margin:12px 0 4px}
-details{margin:14px 0;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600}
-details p,.lit li{font-size:15px;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:var(--accbg);padding:2px 8px;border-radius:6px}
-</style>
-<section id="res">
-<div class="client-only">
-<h2>Дякуємо!</h2>
-<p class="note">Ви відповіли на всі запитання. Інтерпретацією результатів займається спеціаліст. Скопіюйте текст нижче й надішліть його спеціалістові.</p>
-</div>
-<div class="spec-only">
-<span class="tag">Для спеціаліста</span>
-<h2>Результат</h2>
-<div class="big"><span id="sum">0</span> <span style="font-size:18px;font-weight:400;color:var(--mute)">з <span id="max">150</span></span></div>
-<div class="lvl" id="lvl"></div>
-<p id="lvltxt"></p>
-<p class="note">Бал за кожен варіант відповіді дорівнює його порядковому номеру від 0 до 3. Запитання про стать, вік, дітей, сімейний стан та інтимне життя в суму не входять.</p>
-<details><summary>Тривога та панічний страх</summary>
-<p><b>Епізодичні, часті, постійні прояви тривоги та панічного страху.</b></p>
-<p><b>Тривога</b> — неясне, незрозуміле самій людині відчуття зростаючої небезпеки, передчуття катастрофи. Емоційна енергія діє настільки потужно, що виникають своєрідні фізичні відчуття (всередині все стислося в грудку, натягнулося як струна тощо).</p>
-<p><b>Панічний страх</b> — розлитий стан, що переноситься на всі обставини й проєктується на все довкола. Виражається переживанням небезпеки, безпосередньої загрози життю, здоров'ю, благополуччю, престижу.</p>
-<p>Перелічені симптоми можуть мати різну інтенсивність на різних рівнях депресії, доповнювати й заміщувати один одного.</p>
-</details>
-<details><summary>Погляд гештальт-терапії</summary>
-<p>З погляду гештальту депресія, як і невроз, виникає в ситуації, коли тисна небезпека із зовнішнього середовища вступає у взаємодію з внутрішньою фрустрацією. Небезпека із зовнішнього середовища може бути як фізичною, так і соціальною. Внутрішня фрустрація — це неможливість змінюватися, застигла творча пристосованість, уникання власної відповідальності.</p>
-<p>За наростання небезпеки із зовнішнього середовища організм мобілізується й виробляє гормон кортизол. Однак якщо розв'язання проблеми не відбувається, небезпека залишається, і організм змушений підвищувати рівень кортизолу знову й знову. У результаті відбувається часткове блокування серотонінпровідних шляхів, що призводить до падіння рівня серотоніну, дуже високого рівня кортизолу та зміни обмінних процесів в організмі. У цьому разі, коли депресія тривала, необхідне поєднання медикаментозної терапії антидепресантами та психотерапії.</p>
-<p>Дуже часто небезпека із зовнішнього середовища, особливо соціального, хибна. Виникнення хибної небезпеки може бути пов'язане з відсутністю безпеки в дитинстві, дуже жорсткою межею контакту, інтроєктами небезпеки, отриманими в дитинстві, та іншими проблемами суб'єкта, які підлягають виявленню.</p>
-</details>
-<details><summary>Література</summary>
-<ol class="lit"><li>Общая психопатология (Жмуров В.А.). Иркутск: Издательство Иркутского университета, 1986. 280 с.</li><li>Методика определения уровня депрессии (В.А. Жмуров) / Диагностика эмоционально-нравственного развития. Ред. и сост. И.Б. Дерманова. СПб., 2002. С. 135–139.</li><li>Тест PHQ-9.</li></ol>
-</details>
-</div>
-<div class="safe" id="safe" hidden><b>Важливо.</b> Ви відзначили, що думки про смерть у вас бувають. Це варто обговорити зі спеціалістом. Якщо вам важко просто зараз або є загроза вашій безпеці, зателефонуйте за номером екстреної допомоги 112 або зверніться до близької людини.</div>
-<p class="note">Текст відповідей для спеціаліста (можна виділити й скопіювати):</p>
-<textarea id="rep" readonly></textarea>
-<div class="row"><button class="btn" id="copy" type="button">Скопіювати</button><button class="btn alt" id="reset" type="button">Пройти знову</button></div>
-<p class="note" id="cpmsg"></p>
-</section>
-</main>
+<header id="hd"><div class="wrap top"><div class="bar"><i id="fill"></i></div><span id="cnt"></span><button class="pause" id="pz" type="button">Пауза</button></div></header>
+<main class="wrap" id="app"></main>
 <script>
 const DATA={"demo": [["Ваша стать", ["Жінка", "Чоловік"]], ["Вік", ["Мій вік 20–25 років", "Мій вік 26–30 років", "Мій вік 31–36 років", "Мій вік старше 37 років"]], ["Діти", ["У мене немає дітей", "У мене є діти 12–18 років і старші", "У мене є діти 5–12 років", "У мене є діти молодші за 5 років"]], ["Сімейний стан", ["Не перебуваю в шлюбі (офіційному чи цивільному) і ніколи не перебува{ла|в} в ньому", "Не перебуваю в шлюбі, {розлучена|розлучений}", "Перебуваю в шлюбі до 7 років", "Перебуваю в шлюбі понад 7 років"]], ["Інтимне життя", ["У мене сексуальні стосунки 1 раз на тиждень і частіше", "Сексуальні стосунки 1 раз на місяць і частіше", "Сексуальні стосунки рідше ніж 1 раз на місяць", "Не пам'ятаю, коли це було"]]], "items": [["Я не відчуваю себе так, ніби {залишилась|залишився} без чогось дуже важливого для мене.", "У мене іноді буває таке відчуття.", "У мене часто буває таке відчуття.", "Я постійно відчуваю себе так, ніби {залишилась|залишився} без чогось дуже важливого для мене."], ["У мене не буває відчуття, що моє життя зайшло в глухий кут.", "У мене іноді буває таке відчуття.", "У мене часто буває таке відчуття.", "Я постійно відчуваю, що моє життя зайшло в глухий кут."], ["У мене не буває відчуття, що я {постаріла|постарів}.", "У мене іноді буває таке відчуття.", "У мене часто буває таке відчуття.", "Я постійно відчуваю, що {постаріла|постарів}."], ["Моя вага залишається незмінною.", "Останнім часом я трохи {схудла|схуд}.", "Останнім часом я помітно {схудла|схуд}.", "Останнім часом я дуже {схудла|схуд}."], ["Мій настрій зараз не більш пригнічений (сумний), ніж зазвичай.", "Мабуть, він більш пригнічений (сумний), ніж зазвичай.", "Так, він більш пригнічений (сумний), ніж зазвичай.", "Мій настрій набагато більш пригнічений (сумний), ніж зазвичай."], ["Я спокійно почуваюся щодо свого майбутнього, як і зазвичай.", "Мабуть, майбутнє непокоїть мене трохи більше, ніж зазвичай.", "Майбутнє непокоїть мене значно більше, ніж зазвичай.", "Майбутнє непокоїть мене набагато більше, ніж зазвичай."], ["Я відчуваю, що в мене немає туги (жалобного настрою).", "У мене іноді буває такий настрій.", "У мене часто буває такий настрій.", "Такий настрій буває в мене постійно."], ["Я відчуваю, що чудово виглядаю.", "Я іноді {незадоволена|незадоволений} своєю зовнішністю.", "Я часто {незадоволена|незадоволений} своїм виглядом.", "Я собі огидн{а|ий}."], ["У своєму минулому я бачу погане не більше, ніж зазвичай.", "У своєму минулому я бачу погане трохи більше, ніж зазвичай.", "У своєму минулому я бачу погане значно більше, ніж зазвичай.", "У своєму минулому я бачу набагато більше поганого, ніж зазвичай."], ["Я образлив{а|ий} не більше, ніж зазвичай.", "Мабуть, я трохи образливіш{а|ий}, ніж зазвичай.", "Я значно образливіш{а|ий}, ніж зазвичай.", "Я набагато образливіш{а|ий}, ніж зазвичай."], ["Надій на краще в мене не менше, ніж зазвичай.", "Таких надій у мене трохи менше, ніж зазвичай.", "Таких надій у мене значно менше, ніж зазвичай.", "Надій на краще в мене набагато менше, ніж зазвичай."], ["Я отримую задоволення від приємного, як і раніше.", "Я отримую такого задоволення трохи менше, ніж раніше.", "Я отримую такого задоволення значно менше, ніж раніше.", "Тепер я не отримую задоволення від приємного."], ["Я боязк{а|ий} не більше, ніж зазвичай.", "Я трохи боязкіш{а|ий}, ніж зазвичай.", "Я значно боязкіш{а|ий}, ніж зазвичай.", "Я набагато боязкіш{а|ий}, ніж зазвичай."], ["Зазвичай я не відчуваю провини, якщо немає на те причини.", "Іноді я відчуваю себе так, ніби в чомусь {винна|винний}.", "Я часто відчуваю себе так, ніби в чомусь {винна|винний}.", "Я постійно відчуваю себе так, ніби в чомусь {винна|винний}."], ["Хороше радує мене, як і раніше.", "Я відчуваю, що воно радує мене трохи менше, ніж раніше.", "Воно радує мене значно менше, ніж раніше.", "Я відчуваю, що воно радує мене набагато менше, ніж раніше."], ["Якщо щось у мене не так, я звинувачую себе не більше, ніж зазвичай.", "Я звинувачую себе в цьому трохи більше, ніж зазвичай.", "Я звинувачую себе в цьому значно більше, ніж зазвичай.", "Якщо щось у мене не так, я звинувачую себе набагато більше, ніж зазвичай."], ["У мене немає відчуття, що моє життя безглузде.", "У мене іноді буває таке відчуття.", "У мене часто буває таке відчуття.", "Я постійно відчуваю себе так, ніби моє життя безглузде."], ["Зазвичай я не ненавиджу себе.", "Іноді буває, що я ненавиджу себе.", "Часто буває так, що я себе ненавиджу.", "Я постійно відчуваю, що ненавиджу себе."], ["У мене немає фінансових проблем.", "Мені іноді не вистачає грошей.", "Я ледве зводжу кінці з кінцями.", "Я в боргах, як у шовках."], ["У мене не буває відчуття, що я {загрузла|загруз} у гріхах.", "Тепер у мене іноді буває це відчуття.", "Тепер у мене часто буває це відчуття.", "Це відчуття в мене тепер не минає."], ["Я звинувачую себе за вчинки інших не більше, ніж зазвичай.", "Я звинувачую себе за них трохи більше, ніж зазвичай.", "Я звинувачую себе за них значно більше, ніж зазвичай.", "За вчинки інших я звинувачую себе набагато більше, ніж зазвичай."], ["Я не плачу.", "Я іноді плачу.", "Я плачу часто.", "Я хочу плакати, але сліз у мене вже немає."], ["Стан, коли все здається безглуздим, у мене зазвичай не буває.", "Іноді в мене буває такий стан.", "У мене тепер часто буває такий стан.", "Цей стан у мене тепер не минає."], ["Я не дратівлив{а|ий}.", "Я трохи дратівливіш{а|ий}, ніж зазвичай.", "Я значно дратівливіш{а|ий}, ніж зазвичай.", "Я набагато дратівливіш{а|ий}, ніж зазвичай."], ["Відчуття, що я {заслужила|заслужив} кару, у мене не буває.", "Тепер іноді буває.", "Воно часто буває в мене.", "Це відчуття в мене тепер практично не минає."], ["У мене не буває станів, коли я не відчуваю своїх емоцій.", "Іноді в мене буває такий стан.", "У мене часто буває такий стан.", "Цей стан у мене тепер не минає."], ["Я бачу в собі не менше хорошого, ніж раніше.", "Я бачу в собі трохи менше хорошого, ніж раніше.", "Я бачу в собі значно менше хорошого, ніж раніше.", "Я бачу в собі набагато менше хорошого, ніж раніше."], ["Моя розумова активність ніяк не змінилася.", "Тепер я відчуваю якусь «невиразність» у своїх думках.", "Тепер я відчуваю, що сильно {отупіла|отупів}, у голові мало думок.", "Я зовсім ні про що тепер не думаю («голова порожня»)."], ["Зазвичай я думаю, що в мені поганого не більше, ніж в інших.", "Іноді я думаю, що в мені поганого більше, ніж в інших.", "Я часто так думаю.", "Я постійно думаю, що поганого в мені більше, ніж в інших."], ["Я не {втратила|втратив} інтерес до інших людей.", "Я відчуваю, що колишній інтерес до людей трохи зменшився.", "Я відчуваю, що мій інтерес до людей дуже зменшився.", "У мене зовсім зник інтерес до людей («нікого не хочу бачити»)."], ["Бажання померти в мене не буває.", "Це бажання в мене іноді буває.", "Це бажання в мене тепер буває часто.", "Це тепер моє постійне бажання."], ["Я ухвалюю рішення, як і зазвичай.", "Мені важче ухвалювати рішення, ніж зазвичай.", "Мені набагато важче ухвалювати рішення, ніж зазвичай.", "Я вже не можу самостійно ухвалити жодного рішення."], ["Я не менш привабн{а|ий}, ніж зазвичай.", "Мабуть, я трохи менш привабн{а|ий}, ніж зазвичай.", "Я значно менш привабн{а|ий}, ніж зазвичай.", "Я відчуваю, що тепер виглядаю просто бридко."], ["У мене не буває спадів настрою навесні (восени).", "Таке одного разу зі мною було.", "Зі мною таке було два чи три рази.", "Зі мною таке було багато разів."], ["Я можу працювати, як зазвичай.", "Мені трохи важче працювати, ніж зазвичай.", "Мені значно важче працювати, ніж зазвичай.", "Я зовсім не можу тепер працювати (усе валиться з рук)."], ["Поганий настрій у мене буває, але триває недовго.", "Пригнічений настрій у мене може тривати від тижня до місяця.", "Пригнічений настрій у мене може тривати місяцями.", "Пригнічений настрій у мене може тривати до року і більше."], ["Я сплю не гірше, ніж зазвичай.", "Я сплю трохи гірше, ніж зазвичай.", "Я сплю значно гірше, ніж зазвичай.", "Тепер я майже зовсім не сплю."], ["У мене не буває порушень менструального циклу.", "У мене іноді бувають порушення менструального циклу.", "У мене часто бувають порушення менструального циклу.", "У мене сильні порушення менструального циклу або менопауза."], ["Я втомлююся не більше, ніж зазвичай.", "Я втомлююся трохи більше, ніж зазвичай.", "Я втомлююся значно більше, ніж зазвичай.", "У мене вже немає жодних сил щось робити."], ["Менструації минають непомітно і безболісно.", "Іноді я відчуваю легке нездужання під час менструального циклу.", "Під час менструального циклу в мене сильні болі, і я вдаюся до знеболювальних препаратів.", "У мене сильні болі під час менструального циклу, я «хворію», сиджу вдома й нічого не можу робити."], ["Мій апетит не гірший за звичайний.", "Мій апетит трохи гірший за звичайний.", "Мій апетит значно гірший за звичайний.", "Апетиту в мене тепер зовсім немає."], ["Я дбаю про своє здоров'я, як і зазвичай.", "Я дбаю про своє здоров'я менше, ніж зазвичай.", "Я дбаю про своє здоров'я значно менше, ніж зазвичай.", "Я зовсім не дбаю тепер про своє здоров'я."], ["У мене не буває станів, коли на душі дуже важко.", "У мене іноді буває такий стан.", "У мене часто буває такий стан.", "Я постійно перебуваю в такому стані."], ["У мене немає болю в тілі.", "Я іноді відчуваю біль у тілі.", "Я часто відчуваю біль у тілі (болить голова чи щось інше).", "Я часто страждаю від сильних болів."], ["Я цікавлюся сексом, як і раніше.", "Я трохи менше цікавлюся сексом, ніж раніше.", "Я значно менше цікавлюся сексом, ніж раніше.", "Я повністю {втратила|втратив} інтерес до сексу."], ["Деякі розлади (сухість у роті, серцебиття, закрепи, ядуха) бувають у мене не частіше, ніж зазвичай.", "Ці розлади бувають у мене трохи частіше, ніж зазвичай.", "Деякі з цих розладів бувають у мене значно частіше, ніж зазвичай.", "Ці розлади бувають у мене набагато частіше, ніж зазвичай."], ["Я не відчуваю, що моє «Я» якось змінилося.", "Тепер я відчуваю, що моє «Я» трохи змінилося.", "Тепер я відчуваю, що моє «Я» значно змінилося.", "Моє «Я» так змінилося, що тепер я {сама|сам} себе не впізнаю."], ["Уранці мій настрій зазвичай не гірший, ніж надвечір.", "Уранці він у мене трохи гірший, ніж надвечір.", "Уранці він у мене значно гірший, ніж надвечір.", "Уранці мій настрій набагато гірший, ніж надвечір."], ["Я відчуваю біль, як і зазвичай.", "Я відчуваю біль сильніше, ніж зазвичай.", "Я відчуваю біль слабше, ніж зазвичай.", "Тепер я майже не відчуваю болю."], ["Я {задоволена|задоволений} своєю вагою.", "Останнім часом я трохи {набрала|набрав} вагу.", "Останнім часом я помітно {набрала|набрав} вагу.", "Останнім часом я дуже {набрала|набрав} вагу."]], "fonly": [37, 39], "death": 30};
-let ans={};
-const $=i=>document.getElementById(i);
-const FEM=()=>ans.d0!==1;
+const CONTACT='';
+const KEY='zt-emo-v1';
 const LEVELS=[
-[9,"Депресія відсутня або незначна",""],
-[24,"Депресія мінімальна, ймовірний прояв симптому апатії","Апатія — стан байдужості, відстороненості, повної індиферентності до того, що відбувається. Це тотальне випадіння як вищих і соціальних почуттів, так і вроджених емоційних програм."],
-[44,"Легка депресія, ймовірний прояв симптому гіпотимії","Гіпотимія — афективна пригніченість у вигляді засмучення, туги, безвихідності, розчарування, приреченості, послаблення прив'язаності до життя. Позитивні емоції при цьому поверхневі, виснажувані, можуть повністю бути відсутні."],
-[67,"Помірна депресія, ймовірний прояв симптому дисфорії","Дисфорія — похмурість, озлобленість, ворожість, похмурий настрій із буркотливістю, бурчанням, неприязним ставленням до оточуючих, спалахами роздратування, гніву, люті з агресією та руйнівними діями."],
-[87,"Виражена депресія, стійкий прояв розгубленості","Розгубленість — гостре відчуття нездатності, безпорадності, нерозуміння найпростіших ситуацій. Типові надмірна мінливість, нестійкість уваги, запитальний вираз обличчя, пози й жести спантеличеної та вкрай невпевненої людини."],
-[Infinity,"Глибока депресія",""]];
+[9,"Депресія відсутня або незначна","","За вашими відповідями ознак депресії немає або вони незначні.","Якщо вас щось турбує, ви завжди можете звернутися до спеціаліста для розмови.",0],
+[24,"Депресія мінімальна, ймовірний прояв симптому апатії","Апатія — стан байдужості, відстороненості, повної індиферентності до того, що відбувається. Це тотальне випадіння як вищих і соціальних почуттів, так і вроджених емоційних програм.","За вашими відповідями є мінімальні прояви депресії.","Рекомендуємо звернутися до спеціаліста: розмова допоможе розібратися, що з вами відбувається.",0],
+[44,"Легка депресія, ймовірний прояв симптому гіпотимії","Гіпотимія — афективна пригніченість у вигляді засмучення, туги, безвихідності, розчарування, приреченості, послаблення прив'язаності до життя. Позитивні емоції при цьому поверхневі, виснажувані, можуть повністю бути відсутні.","За вашими відповідями є прояви легкої депресії.","Рекомендуємо звернутися до спеціаліста.",0],
+[67,"Помірна депресія, ймовірний прояв симптому дисфорії","Дисфорія — похмурість, озлобленість, ворожість, похмурий настрій із буркотливістю, бурчанням, неприязним ставленням до оточуючих, спалахами роздратування, гніву, люті з агресією та руйнівними діями.","За вашими відповідями є прояви помірної депресії.","Рекомендуємо найближчим часом звернутися до спеціаліста.",1],
+[87,"Виражена депресія, стійкий прояв розгубленості","Розгубленість — гостре відчуття нездатності, безпорадності, нерозуміння найпростіших ситуацій. Типові надмірна мінливість, нестійкість уваги, запитальний вираз обличчя, пози й жести спантеличеної та вкрай невпевненої людини.","За вашими відповідями є виражені прояви депресії.","Наполегливо рекомендуємо якнайшвидше звернутися до спеціаліста.",1],
+[Infinity,"Глибока депресія","","За вашими відповідями є сильно виражені прояви депресії.","Наполегливо рекомендуємо якнайшвидше звернутися до спеціаліста. Не залишайтеся із цим наодинці.",1]];
 const level=n=>LEVELS.find(l=>n<=l[0]);
-const SPEC=()=>location.hash==='#specialist';
-function mode(){document.body.classList.toggle('spec',SPEC())}
-addEventListener('hashchange',()=>{mode();if($('res').style.display==='block')finish()});
+let S={ans:{},pos:0,screen:'welcome',ini:'',phone:''};
+const $=i=>document.getElementById(i);
+const FEM=()=>S.ans.d0!==1;
 const g=t=>t.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,f,x)=>FEM()?f:x);
-const active=()=>DATA.items.map((o,i)=>i).filter(i=>FEM()||!DATA.fonly.includes(i));
-const demoKeys=()=>DATA.demo.map((d,i)=>'d'+i);
-const keys=()=>demoKeys().concat(active().map(i=>'s'+i));
-function build(){
-  const f=$('form');f.innerHTML='';
-  const add=(opts,title,key)=>{
-    const fs=document.createElement('fieldset');fs.id='f-'+key;
-    const lg=document.createElement('legend');lg.textContent=title;fs.appendChild(lg);
-    opts.forEach((t,i)=>{
-      const lb=document.createElement('label');
-      const r=document.createElement('input');r.type='radio';r.name='q'+key;r.id='q'+key+'-'+i;r.value=i;
-      if(ans[key]===i)r.checked=true;
-      r.addEventListener('change',()=>{
-        ans[key]=i;fs.classList.remove('miss');
-        if(key==='d0'){const y=scrollY;build();scrollTo(0,y)}
-        upd();save()});
-      const sp=document.createElement('span');sp.textContent=g(t);
-      lb.append(r,sp);fs.appendChild(lb)});
-    f.appendChild(fs)};
-  const h=document.createElement('div');h.className='sec';h.textContent='Загальні відомості';f.appendChild(h);
-  DATA.demo.forEach((d,i)=>add(d[1],d[0],'d'+i));
-  const h2=document.createElement('div');h2.className='sec';h2.textContent='Ваш стан';f.appendChild(h2);
-  const act=active();
-  act.forEach((i,n)=>add(DATA.items[i],'Запитання '+(n+1)+' з '+act.length,'s'+i));
+const activeItems=()=>DATA.items.map((o,i)=>i).filter(i=>FEM()||!DATA.fonly.includes(i));
+const seq=()=>DATA.demo.map((d,i)=>'d'+i).concat(activeItems().map(i=>'s'+i));
+const SPEC=()=>location.hash==='#specialist';
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){
+  const x={...S,screen:S.screen==='pause'?'q':S.screen};
+  try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}
+  try{window.claude?.hot?.snapshot(()=>x)}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}S={ans:{},pos:0,screen:'welcome',ini:'',phone:''};try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in(attrs||{})){
+    if(k==='class')e.className=attrs[k];
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);
+    else e.setAttribute(k,attrs[k])}
+  kids.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});
+  return e}
+function show(...nodes){const a=$('app');a.replaceChildren(...nodes);scrollTo(0,0)}
+function go(screen){S.screen=screen;save();render()}
+function header(on){$('hd').classList.toggle('on',on)}
+function render(){
+  const s=S.screen;
+  header(s==='q'||s==='contact');
+  if(s==='welcome')return welcome();
+  if(s==='q')return question();
+  if(s==='pause')return pause();
+  if(s==='contact')return contact();
+  if(s==='result')return result();
 }
-function upd(){
-  const k=keys(),a=k.filter(x=>ans[x]!==undefined).length;
-  $('cnt').textContent=a+' / '+k.length;$('fill').style.width=(100*a/k.length)+'%'}
-function save(){try{window.claude?.hot?.snapshot(()=>({ans,ini:$('ini').value,mail:$('mail').value}))}catch(e){}}
+function welcome(){
+  const k=seq(),started=Object.keys(S.ans).length>0&&S.pos>0;
+  const nodes=[h('h1',{},'Тест емоційного стану'),
+    h('p',{class:'lead'},'Запитання йдуть по одному. У кожному оберіть варіант, який найкраще описує ваш стан останнім часом. Правильних чи неправильних відповідей немає.'),
+    h('p',{class:'lead'},'Ви можете зробити паузу в будь-який момент і повернутися пізніше. Відповіді зберігаються лише на цьому пристрої й нікуди не надсилаються.')];
+  if(started){
+    nodes.push(h('button',{class:'btn',onclick:()=>go('q')},'Продовжити (запитання '+(S.pos+1)+' з '+k.length+')'));
+    nodes.push(h('button',{class:'btn alt',onclick:()=>{wipe();render()}},'Почати спочатку'));
+  }else{
+    nodes.push(h('button',{class:'btn',onclick:()=>go('q')},'Почати'));
+  }
+  show(...nodes)}
+function question(){
+  const k=seq();if(S.pos>=k.length)S.pos=k.length-1;
+  const key=k[S.pos],isD=key[0]==='d',idx=+key.slice(1);
+  const opts=isD?DATA.demo[idx][1]:DATA.items[idx];
+  const title=isD?DATA.demo[idx][0]:'';
+  $('cnt').textContent=(S.pos+1)+' / '+k.length;$('fill').style.width=(100*(S.pos+1)/k.length)+'%';
+  const nodes=[h('div',{class:'q'},isD?title+'?':'Оберіть найближче до вашого стану')];
+  if(!isD&&S.ans['s'+DATA.death]>0)nodes.unshift(h('div',{class:'safe'},'Якщо вам дуже важко просто зараз, зателефонуйте за номером екстреної допомоги 112 або зверніться до близької людини.'));
+  opts.forEach((t,i)=>nodes.push(h('button',{class:'opt'+(S.ans[key]===i?' sel':''),onclick:ev=>{
+    S.ans[key]=i;
+    ev.currentTarget.classList.add('sel');
+    const last=S.pos>=seq().length-1;
+    save();
+    setTimeout(()=>{if(last){go('contact')}else{S.pos++;save();render()}},220)}},g(t))));
+  nodes.push(h('div',{class:'nav'},
+    S.pos>0?h('button',{class:'btn alt',onclick:()=>{S.pos--;save();render()}},'Назад'):null,
+    S.ans[key]!==undefined&&S.pos<k.length-1?h('button',{class:'btn quiet',onclick:()=>{S.pos++;save();render()}},'Далі'):null));
+  show(...nodes)}
+function pause(){
+  header(false);
+  show(h('h1',{},'Пауза'),
+    h('p',{},'Ваші відповіді збережено на цьому пристрої. Це нормально: можна відпочити й повернутися, коли буде сили.'),
+    h('p',{class:'lead'},'Щоб продовжити, відкрийте цю сторінку знову й натисніть «Продовжити». Користуйтеся тим самим пристроєм і браузером.'),
+    h('button',{class:'btn',onclick:()=>go('q')},'Продовжити зараз'),
+    h('button',{class:'btn quiet',onclick:()=>{wipe();render()}},'Видалити відповіді й почати спочатку'))}
+function contact(){
+  $('cnt').textContent='Майже готово';$('fill').style.width='100%';
+  const ini=h('input',{class:'field',id:'ini',type:'text',autocomplete:'off',placeholder:'Наприклад, О.І.'});ini.value=S.ini||'';
+  const ph=h('input',{class:'field',id:'ph',type:'tel',inputmode:'tel',autocomplete:'off',placeholder:'+380 ...'});ph.value=S.phone||'';
+  ini.addEventListener('input',()=>{S.ini=ini.value;save()});
+  ph.addEventListener('input',()=>{S.phone=ph.value;save()});
+  show(h('h1',{},'Дякуємо, ви відповіли на всі запитання'),
+    h('p',{class:'lead'},'Якщо хочете, щоб спеціаліст зв\'язався з вами, залиште ініціали та номер телефону. Це необов\'язково.'),
+    h('label',{class:'l',for:'ini'},'Ваші ініціали'),ini,
+    h('label',{class:'l',for:'ph'},'Номер телефону'),ph,
+    h('div',{class:'nav'},
+      h('button',{class:'btn',onclick:()=>{S.ini=ini.value;S.phone=ph.value;go('result')}},'Показати результат'),
+      h('button',{class:'btn alt',onclick:()=>{S.pos=seq().length-1;go('q')}},'Назад')))}
 function report(){
-  let sum=0,L=[];
-  L.push('Ініціали: '+($('ini').value.trim()||'—'));
-  L.push('Email: '+($('mail').value.trim()||'—'));
+  const act=activeItems();let sum=0,L=[];
+  L.push('Ініціали: '+(S.ini.trim()||'—'));
+  L.push('Телефон: '+(S.phone.trim()||'—'));
   L.push('Дата: '+new Date().toLocaleDateString('uk-UA'));L.push('');
-  DATA.demo.forEach((d,i)=>L.push(d[0]+': '+g(d[1][ans['d'+i]])));
+  DATA.demo.forEach((d,i)=>L.push(d[0]+': '+g(d[1][S.ans['d'+i]])));
   L.push('');
-  active().forEach((i,n)=>{const a=ans['s'+i];sum+=a;L.push((n+1)+'. ['+a+'] '+g(DATA.items[i][a]))});
-  const mx=active().length*3;
+  act.forEach((i,n)=>{const a=S.ans['s'+i];sum+=a;L.push((n+1)+'. ['+a+'] '+g(DATA.items[i][a]))});
+  const mx=act.length*3;
   L.push('');L.push('Сума балів: '+sum+' з '+mx);
-  if(SPEC()){const lv=level(sum);L.push('Рівень: '+lv[1])}
-  return {text:L.join('\n'),sum,mx};
-}
-function finish(){
-  const miss=keys().filter(k=>ans[k]===undefined);
-  document.querySelectorAll('fieldset').forEach(x=>x.classList.remove('miss'));
-  if(miss.length){
-    miss.forEach(k=>$('f-'+k).classList.add('miss'));
-    $('msg').textContent='Залишилось без відповіді: '+miss.length+'. Незаповнені запитання підсвічено.';
-    $('f-'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
-  $('msg').textContent='';
-  const r=report();
-  $('sum').textContent=r.sum;$('max').textContent=r.mx;$('rep').value=r.text;
-  const lv=level(r.sum);$('lvl').textContent=lv[1];$('lvltxt').textContent=lv[2];
-  $('safe').hidden=!(ans['s'+DATA.death]>0);
-  $('res').style.display='block';$('res').scrollIntoView({behavior:'smooth'});
-}
-$('go').addEventListener('click',finish);
-$('copy').addEventListener('click',async()=>{
-  const t=$('rep');t.focus();t.select();
-  try{await navigator.clipboard.writeText(t.value);$('cpmsg').textContent='Скопійовано.'}
-  catch(e){$('cpmsg').textContent='Текст виділено: натисніть Ctrl+C (на Mac Cmd+C).'}});
-$('reset').addEventListener('click',()=>{ans={};$('ini').value='';$('mail').value='';$('res').style.display='none';build();upd();save();scrollTo({top:0,behavior:'smooth'})});
-['ini','mail'].forEach(i=>$(i).addEventListener('input',save));
-mode();
-function start(d){ans=d.ans||{};if(d.ini)$('ini').value=d.ini;if(d.mail)$('mail').value=d.mail;build();upd()}
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+  L.push('Рівень: '+level(sum)[1]);
+  return{text:L.join('\n'),sum,mx}}
+function result(){
+  const r=report(),lv=level(r.sum),spec=SPEC();
+  const nodes=[];
+  nodes.push(h('h1',{},'Результат'));
+  nodes.push(h('div',{class:'big'},String(r.sum),h('span',{style:'font-size:22px;font-weight:400;color:var(--mute)'},' з '+r.mx)));
+  nodes.push(h('div',{class:'lvl'},spec?lv[1]:lv[3]));
+  if(spec&&lv[2])nodes.push(h('p',{},lv[2]));
+  nodes.push(h('div',{class:'rec'+(lv[5]?' hi':'')},lv[4]));
+  if(S.ans['s'+DATA.death]>0)nodes.push(h('div',{class:'safe'},h('b',{},'Важливо. '),'Ви відзначили, що думки про смерть у вас бувають. Це обов\'язково варто обговорити зі спеціалістом. Якщо вам важко просто зараз або є загроза вашій безпеці, зателефонуйте за номером екстреної допомоги 112 або зверніться до близької людини.'));
+  nodes.push(h('p',{class:'note'},'Це не діагноз: тест показує лише орієнтовний рівень. Оцінити стан і дати рекомендації може тільки спеціаліст.'));
+  if(CONTACT)nodes.push(h('p',{},'Зв\'язок зі спеціалістом: '+CONTACT));
+  const ta=h('textarea',{readonly:'readonly'});ta.value=r.text;
+  const msg=h('p',{class:'note'});
+  nodes.push(h('details',{},h('summary',{},'Текст ваших відповідей (для спеціаліста)'),
+    h('p',{},'Скопіюйте й надішліть спеціалістові.'),ta,
+    h('div',{class:'nav'},h('button',{class:'btn',onclick:async()=>{ta.focus();ta.select();
+      try{await navigator.clipboard.writeText(ta.value);msg.textContent='Скопійовано.'}catch(e){msg.textContent='Текст виділено: натисніть Ctrl+C (на Mac Cmd+C).'}}},'Скопіювати')),msg));
+  if(spec){
+    nodes.push(h('details',{},h('summary',{},'Для спеціаліста: тривога та панічний страх'),
+      h('p',{},h('b',{},'Епізодичні, часті, постійні прояви тривоги та панічного страху.')),
+      h('p',{},h('b',{},'Тривога'),' — неясне, незрозуміле самій людині відчуття зростаючої небезпеки, передчуття катастрофи. Емоційна енергія діє настільки потужно, що виникають своєрідні фізичні відчуття (всередині все стислося в грудку, натягнулося як струна тощо).'),
+      h('p',{},h('b',{},'Панічний страх'),' — розлитий стан, що переноситься на всі обставини й проєктується на все довкола. Виражається переживанням небезпеки, безпосередньої загрози життю, здоров\'ю, благополуччю, престижу.'),
+      h('p',{},'Перелічені симптоми можуть мати різну інтенсивність на різних рівнях депресії, доповнювати й заміщувати один одного.')));
+    nodes.push(h('details',{},h('summary',{},'Для спеціаліста: погляд гештальт-терапії'),
+      h('p',{},'З погляду гештальту депресія, як і невроз, виникає в ситуації, коли тисна небезпека із зовнішнього середовища вступає у взаємодію з внутрішньою фрустрацією. Небезпека із зовнішнього середовища може бути як фізичною, так і соціальною. Внутрішня фрустрація — це неможливість змінюватися, застигла творча пристосованість, уникання власної відповідальності.'),
+      h('p',{},'За наростання небезпеки із зовнішнього середовища організм мобілізується й виробляє гормон кортизол. Однак якщо розв\'язання проблеми не відбувається, небезпека залишається, і організм змушений підвищувати рівень кортизолу знову й знову. У результаті відбувається часткове блокування серотонінпровідних шляхів, що призводить до падіння рівня серотоніну, дуже високого рівня кортизолу та зміни обмінних процесів в організмі. У цьому разі, коли депресія тривала, необхідне поєднання медикаментозної терапії антидепресантами та психотерапії.'),
+      h('p',{},'Дуже часто небезпека із зовнішнього середовища, особливо соціального, хибна. Виникнення хибної небезпеки може бути пов\'язане з відсутністю безпеки в дитинстві, дуже жорсткою межею контакту, інтроєктами небезпеки, отриманими в дитинстві, та іншими проблемами суб\'єкта, які підлягають виявленню.')));
+    nodes.push(h('details',{},h('summary',{},'Література'),
+      h('ol',{},h('li',{},'Общая психопатология (Жмуров В.А.). Иркутск: Издательство Иркутского университета, 1986. 280 с.'),h('li',{},'Методика определения уровня депрессии (В.А. Жмуров) / Диагностика эмоционально-нравственного развития. Ред. и сост. И.Б. Дерманова. СПб., 2002. С. 135–139.'),h('li',{},'Тест PHQ-9.'))));
+  }
+  nodes.push(h('div',{class:'nav'},
+    h('button',{class:'btn alt',onclick:()=>{S.pos=0;go('q')}},'Переглянути відповіді'),
+    h('button',{class:'btn quiet',onclick:()=>{wipe();render()}},'Видалити мої відповіді з цього пристрою')));
+  show(...nodes)}
+$('pz').addEventListener('click',()=>{S.screen='pause';save();render()});
+addEventListener('hashchange',()=>{if(S.screen==='result')render()});
+function start(d){
+  const saved=(d&&d.ans)?d:load();
+  if(saved&&saved.ans){S={ans:saved.ans||{},pos:saved.pos||0,screen:'welcome',ini:saved.ini||'',phone:saved.phone||''};
+    if(saved.screen==='result'||saved.screen==='contact'){S.screen=saved.screen}}
+  render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 </script>
 </body>
 </html>
